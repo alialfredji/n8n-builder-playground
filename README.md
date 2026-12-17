@@ -1,21 +1,21 @@
 # n8n-builder-playground
 
-A ready-to-use environment that lets AI agents (Claude Code or any MCP-compatible assistant) build and deploy [n8n](https://n8n.io/) workflows directly to your n8n server — just describe the workflow you want.
+A ready-to-use environment that lets AI agents (Claude Code or any MCP-compatible assistant) build and deploy [n8n](https://n8n.io/) workflows on your n8n server. You describe the workflow you want, the agent builds it.
 
----
+Status: small playground, last updated February 2026.
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18 or later) — required to run the n8n-mcp server via `npx`
+- [Node.js](https://nodejs.org/) (v18 or later), needed to run the n8n-mcp server via `npx`
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) or another MCP-compatible AI client
 - A running n8n instance (self-hosted or cloud) with API access enabled
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/aaalfredji/n8n-builder-playground.git
+git clone https://github.com/alialfredji/n8n-builder-playground.git
 cd n8n-builder-playground
 ```
 
@@ -47,7 +47,7 @@ Open `.mcp.json` (already present in the repo) and replace the placeholder value
 3. Click **Create an API Key**
 4. Copy the key and paste it into `.mcp.json`
 
-> ⚠️ **Security note:** Do not commit `.mcp.json` after filling in your real API key. To stop git from tracking your local changes, run:
+> **Security note:** Do not commit `.mcp.json` after filling in your real API key. To stop git from tracking your local changes, run:
 > ```bash
 > git update-index --assume-unchanged .mcp.json
 > ```
@@ -74,9 +74,7 @@ Make an AI agent workflow that answers customer questions using GPT-4
 
 Claude will use the **n8n-mcp** MCP server to look up node documentation, build the workflow JSON, validate it, and deploy it directly to your n8n server.
 
----
-
-## 🏗️ How It Works
+## How It Works
 
 ```
 You (Claude Code prompt)
@@ -95,14 +93,12 @@ You (Claude Code prompt)
 ```
 
 **Components:**
-- **`.mcp.json`** — MCP server configuration; tells Claude Code to run the `n8n-mcp` server with your n8n credentials
-- **`CLAUDE.md`** — Project instructions for Claude; guides it to check credentials, install skills, and follow best practices when building workflows
-- **[n8n-mcp](https://github.com/czlonkowski/n8n-mcp)** — MCP server providing access to 1,000+ n8n node docs, templates, and workflow management tools
-- **[n8n-skills](https://github.com/czlonkowski/n8n-skills)** — 7 expert skills bundled in `.claude/skills/` for production-ready n8n workflow building (expression syntax, validation, node configuration, etc.)
+- **`.mcp.json`**: MCP server configuration; tells Claude Code to run the `n8n-mcp` server with your n8n credentials
+- **`CLAUDE.md`**: Project instructions for Claude; guides it to check credentials, install skills, and follow best practices when building workflows
+- **[n8n-mcp](https://github.com/czlonkowski/n8n-mcp)**: MCP server providing access to 1,000+ n8n node docs, templates, and workflow management tools
+- **[n8n-skills](https://github.com/czlonkowski/n8n-skills)**: 7 expert skills bundled in `.claude/skills/` for production-ready n8n workflow building (expression syntax, validation, node configuration, etc.)
 
----
-
-## 🔧 Configuration Reference
+## Configuration Reference
 
 | Variable | Description | Example |
 |---|---|---|
@@ -111,9 +107,7 @@ You (Claude Code prompt)
 
 **Local n8n instance?** Use `http://localhost:5678` as the URL. If n8n is running in Docker on the same machine, use `http://host.docker.internal:5678` instead.
 
----
-
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 n8n-builder-playground/
@@ -131,10 +125,8 @@ n8n-builder-playground/
 └── README.md          ← This file
 ```
 
----
+## Related Projects
 
-## 🔗 Related Projects
-
-- [n8n-mcp](https://github.com/czlonkowski/n8n-mcp) — MCP server for n8n
-- [n8n-skills](https://github.com/czlonkowski/n8n-skills) — Expert Claude Code skills for n8n
-- [n8n](https://n8n.io/) — Workflow automation platform
+- [n8n-mcp](https://github.com/czlonkowski/n8n-mcp): MCP server for n8n
+- [n8n-skills](https://github.com/czlonkowski/n8n-skills): Expert Claude Code skills for n8n
+- [n8n](https://n8n.io/): Workflow automation platform
