@@ -120,7 +120,7 @@ n8n-builder-playground/
 │       ├── n8n-node-configuration/
 │       ├── n8n-validation-expert/
 │       └── n8n-workflow-patterns/
-├── .mcp.json          ← MCP server config with placeholders — fill in your n8n URL and API key
+├── .mcp.json          ← MCP server config with placeholders, fill in your n8n URL and API key
 ├── CLAUDE.md          ← AI agent instructions (auto-loaded by Claude Code)
 └── README.md          ← This file
 ```
